@@ -54,6 +54,14 @@ function playRound(playerChoice, computerChoice) {
 
 function clickButton(playerChoice) {
 
+    if (isGameOver()) {
+        if (playerScore === 5) {
+            displayWinner.textContent = "YOU WIN";
+        } else {
+            displayWinner.textContent = "YOU LOSE";
+        }
+    }
+
     const computerChoice = getComputerChoice();
 
     playRound(playerChoice, computerChoice);
@@ -66,8 +74,5 @@ function updateScore() {
 }
 
 function isGameOver() {
-    if (playerScore === 5 || computerScore === 5) {
-        return true;
-    }
-    return false;
+    return playerScore === 5 || computerScore === 5;
 }
