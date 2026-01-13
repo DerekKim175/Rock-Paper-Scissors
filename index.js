@@ -1,5 +1,5 @@
 function getComputerChoice() {
-    let choice = Math.random();
+    const choice = Math.random();
     if (choice >= 0 && choice <= 1/3) {
         return "rock";
     } else if (choice > 1/3 && choice <= 2/3) {
@@ -9,37 +9,65 @@ function getComputerChoice() {
     }
 }
 
-function getHumanChoice() {
-    let choice = prompt("What would you like to play?").toLowerCase();
+// Initializing computer&playerScore
+let computerScore = 0;
+let playerScore = 0;
+let roundWinner = "";
 
-    return choice;
-}
+// For updating player&computer score on the UI
+const playerScorePara = document.getElementById('playerScore');
+const computerScorePara = document.getElementById('computerScore');
+const displayWinner = document.getElementById('roundWinner');
 
-let humanScore = 0, computerScore = 0;
+// Buttons for Rock, Paper Scissors selection
+const rockBtn = document.getElementById('rock');
+const paperBtn = document.getElementById('paper');
+const scissorsBtn = document.getElementById('scissors');
 
+rockBtn.addEventListener("click", () => clickButton('rock'));
+paperBtn.addEventListener("click", () => clickButton('paper'));
+scissorsBtn.addEventListener("click", () => clickButton('scissors'));
 
-function playRound(humanChoice, computerChoice) {
+// Increments score by 1 and updates score after every round.
+function playRound(playerChoice, computerChoice) {
 
-    if ((humanChoice == "scissors" && computerChoice == "rock") ||
-    (humanChoice == "paper" && computerChoice == "scissors") ||
-    (humanChoice == "rock" && computerChoice == "paper")) {
-        console.log(`You lose! ${computerChoice} beats ${humanChoice}.`)
+    if (playerChoice === computerChoice) {
+        roundWinner = "Tie";
+    }
+    
+    if ((playerChoice == "scissors" && computerChoice == "rock") ||
+    (playerChoice == "paper" && computerChoice == "scissors") ||
+    (playerChoice == "rock" && computerChoice == "paper")) {
         computerScore += 1
+        roundWinner = "Computer";
     }
 
-    if ((computerChoice == "scissors" && humanChoice == "rock") ||
-    (computerChoice == "paper" && humanChoice == "scissors") || 
-    (computerChoice == "rock" && humanChoice == "paper")) {
-        console.log(`You win! ${humanChoice} beats ${computerChoice}.`)
-        humanScore += 1
+    if ((computerChoice == "scissors" && playerChoice == "rock") ||
+    (computerChoice == "paper" && playerChoice == "scissors") || 
+    (computerChoice == "rock" && playerChoice == "paper")) {
+        playerScore += 1
+        roundWinner = "Player";
     }
+
+    updateScore();
 }
 
-function playGame() {
-    for (let i = 0; i < 5; i++) {
-        const humanSelection = getHumanChoice();
-        const computerSelection = getComputerChoice();
+function clickButton(playerChoice) {
 
-        playRound(humanSelection, computerSelection);
+    const computerChoice = getComputerChoice();
+
+    playRound(playerChoice, computerChoice);
+
+}
+
+function updateScore() {
+    playerScorePara.textContent = `Player Score: ${playerScore}`;
+    computerScorePara.textContent = `Computer Score: ${computerScore}`;
+}
+
+function isGameOver() {
+    if (playerScore === 5 || computerScore === 5) {
+        return true;
     }
+    return false;
 }
